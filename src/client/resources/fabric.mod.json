@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "pre-load-screen",
+  "version": "0.1",
+  "name": "Pre-load Screen",
+  "description": "This is an example description! Tell everyone what your mod is about!",
+  "authors": [
+    "dermif1"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/pre-load-screen/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "net.dermif1.pls.client.PreLoadScreenClient"
+    ],
+    "preLaunch": ["net.dermif1.pls.client.Entrypoint"]
+  },
+  "mixins": [
+    {
+      "config": "pre-load-screen.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
