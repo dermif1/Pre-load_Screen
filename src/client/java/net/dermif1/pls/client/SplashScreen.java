@@ -12,8 +12,6 @@ import java.net.MalformedURLException;
 import java.net.URL;
 
 public class SplashScreen {
-    private static int width = 1024;
-    private static int height = 1024;
     private static JWindow splashScreen;
     public static Window getSplashWindow() {
         return splashScreen;
@@ -21,14 +19,29 @@ public class SplashScreen {
 
     public static void create() {
         if (System.getProperty("os.name").toLowerCase().contains("mac")) throw new Error("Compatibility OS Error: Mac os is not work, for now.");
+        Config cfg = Entrypoint.CONFIG;
+
         URL ImageURL = getImageURL();
 
         splashScreen = new JWindow();
         splashScreen.setAlwaysOnTop(true);
-        splashScreen.setSize(width, height);
+
+        ImageIcon icon = new ImageIcon(ImageURL);
+        boolean gif = ImageURL.getPath().toLowerCase().endsWith(".gif");
+        if (!gif && cfg.width > 0 && cfg.height > 0) {
+            icon = new ImageIcon(icon.getImage()
+                    .getScaledInstance(cfg.width, cfg.height, Image.SCALE_SMOOTH));
+        } else if (!gif && cfg.width > 0) {
+            int srcW = icon.getIconWidth();
+            int srcH = icon.getIconHeight();
+            int w = cfg.width;
+            int h = srcH * w / srcW;   // висота за пропорціями
+            icon = new ImageIcon(icon.getImage().getScaledInstance(w, h, Image.SCALE_SMOOTH));
+        }
+
         JPanel root = new JPanel(new BorderLayout());
         root.setBackground(Color.BLACK);
-        root.add(new JLabel(new ImageIcon(ImageURL)), BorderLayout.CENTER);
+        root.add(new JLabel(icon), BorderLayout.CENTER);
 
         splashScreen.setContentPane(root);
         splashScreen.pack();
@@ -38,12 +51,9 @@ public class SplashScreen {
 
     private static @NonNull URL getImageURL() {
         URL ImageURL;
-        File loadingImage = FabricLoader.getInstance().getConfigDir().resolve(PreLoadScreenClient.MOD_ID).resolve("loading.png").toFile();
-        File loadingGIF = FabricLoader.getInstance().getConfigDir().resolve(PreLoadScreenClient.MOD_ID).resolve("loading.gif").toFile();
 
         try {
-            if (loadingGIF.exists()) ImageURL = loadingGIF.toURI().toURL();
-            else if (loadingImage.exists()) ImageURL = loadingImage.toURI().toURL();
+            if (Entrypoint.CONFIG.loadingFile.exists()) ImageURL = Entrypoint.CONFIG.loadingFile.toURL();
             else throw new RuntimeException("Nothing to render");
         } catch (MalformedURLException e) {
             throw new RuntimeException("Invalid loading image URL", e);

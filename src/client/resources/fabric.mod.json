@@ -3,15 +3,15 @@
   "id": "pre-load-screen",
   "version": "0.1",
   "name": "Pre-load Screen",
-  "description": "This is an example description! Tell everyone what your mod is about!",
+  "description": "Adds pre-load screen(Splash screen) while initialization.",
   "authors": [
     "dermif1"
   ],
   "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/FabricMC/fabric-example-mod"
+    "sources": "https://github.com/dermif1/Pre-load_Screen",
+    "issues": "https://github.com/dermif1/Pre-load_Screen/issues"
   },
-  "license": "CC0-1.0",
+  "license": "MIT",
   "icon": "assets/pre-load-screen/icon.png",
   "environment": "*",
   "entrypoints": {

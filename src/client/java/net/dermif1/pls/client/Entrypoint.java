@@ -10,11 +10,12 @@ import java.awt.*;
 import static net.dermif1.pls.client.SplashScreen.getSplashWindow;
 
 public class Entrypoint implements PreLaunchEntrypoint {
+    public static Config CONFIG;
     @Override
     public void onPreLaunch() {
         if (FabricLoader.getInstance().getEnvironmentType() != EnvType.CLIENT) return;
         if (GraphicsEnvironment.isHeadless()) return;
-
+        CONFIG=Config.get();
         try {
             SwingUtilities.invokeAndWait(SplashScreen::create);
         } catch (Exception e) {

@@ -10,8 +10,10 @@ import org.slf4j.LoggerFactory;
 public class PreLoadScreenClient implements ClientModInitializer {
 	public static final String MOD_ID = "pre-load-screen";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
 	@Override
 	public void onInitializeClient() {
+
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (SplashScreen.getSplashWindow() == null) return;
 			if (client.gui.overlay() instanceof LoadingOverlay) {
