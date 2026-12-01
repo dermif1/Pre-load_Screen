@@ -1,9 +1,8 @@
 # Pre-load Screen
 
-## Setup
-
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+## What adds?
+It's a client-side mod for fabric, which adds pre-load screen(Splash screen) while initialization.
 
 ## License
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+MIT license, You can use in your Modpacks!
